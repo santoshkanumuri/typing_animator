@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Animation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700&family=Lato:wght@300;400;700&family=Poppins:wght@300;400;600;700&family=Nunito:wght@300;400;600;700&family=Raleway:wght@300;400;600;700&family=Ubuntu:wght@300;400;500;700&family=Inter:wght@300;400;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #000000;
+            --primary-hover: #333333;
+            --primary-light: #666666;
+            --success-color: #000000;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-light: #fafafa;
+            --border-color: #e0e0e0;
+            --border-focus: #000000;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.1);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #f5f5f5;
+        }
+
+        /* Setup Screen */
+        #setupScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        #setupForm {
+            background: var(--bg-primary);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        #setupForm::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #setupForm::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+        }
+
+        #setupForm::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: var(--radius-sm);
+        }
+
+        #setupForm::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 32px;
+            gap: 0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-button:hover {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        .tab-button:focus {
+            outline: 2px solid var(--border-focus);
+            outline-offset: -2px;
+        }
+
+        .tab-button.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .message-input-group {
+            margin-bottom: 20px;
+        }
+
+        .message-input-group label {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="color"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            border-color: var(--text-secondary);
+        }
+
+        input[type="color"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+        }
+
+        input[type="color"]:hover,
+        input[type="number"]:hover,
+        select:hover,
+        textarea:hover {
+            border-color: var(--text-secondary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        input[type="color"] {
+            height: 48px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            margin: 0;
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-primary);
+            user-select: none;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        #submitBtn {
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 32px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: inherit;
+        }
+
+        #submitBtn:hover {
+            background: var(--primary-hover);
+        }
+
+        #submitBtn:active {
+            background: var(--primary-color);
+        }
+
+        #submitBtn:focus {
+            outline: 2px solid var(--border-focus);
+            outline-offset: 2px;
+        }
+
+        .tab-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tab-actions button {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-actions.button-group-3 button {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .btn-next,
+        .btn-start {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-next:hover,
+        .btn-start:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-next:active,
+        .btn-start:active {
+            background: var(--primary-color);
+        }
+
+        .btn-save {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-save:hover {
+            background: var(--border-color);
+            border-color: var(--text-secondary);
+        }
+
+        .btn-replay {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-replay:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-replay:active {
+            background: var(--primary-color);
+        }
+
+        .btn-next:focus,
+        .btn-start:focus,
+        .btn-save:focus,
+        .btn-replay:focus {
+            outline: 2px solid var(--border-focus);
+            outline-offset: 2px;
+        }
+
+        .save-load-section {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        /* Past Settings Styles */
+        .saved-settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .saved-settings-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .saved-settings-list::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+        }
+
+        .saved-settings-list::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: var(--radius-sm);
+        }
+
+        .saved-settings-list::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        .saved-setting-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            transition: var(--transition);
+        }
+
+        .saved-setting-card:hover {
+            border-color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .setting-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .setting-card-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .setting-card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 12px;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .btn-replay-small {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-replay-small:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-delete {
+            background: var(--text-primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-delete:hover {
+            background: var(--text-secondary);
+        }
+
+        .setting-card-preview {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .setting-card-preview-item {
+            margin: 4px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Canvas Screen */
+        #canvasScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        #staticTextContainer {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+
+        #staticTextDisplay {
+            display: inline-block;
+            white-space: nowrap;
+            overflow-x: auto;
+        }
+
+        #typingArea {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        #textDisplay {
+            display: inline-block;
+            white-space: nowrap;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        #cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: currentColor;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* Hide scrollbar but keep functionality */
+        #typingArea::-webkit-scrollbar {
+            display: none;
+        }
+
+        #typingArea {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #setupForm {
+                padding: 32px 24px;
+                max-width: 100%;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 32px;
+            }
+
+            .tab-button {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            label {
+                font-size: 14px;
+            }
+
+            input[type="color"],
+            input[type="number"],
+            select,
+            textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            #submitBtn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+
+            .tab-actions {
+                flex-direction: column;
+            }
+
+            .tab-actions button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --border-color: #000000;
+                --text-primary: #000000;
+                --text-secondary: #333333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Setup Screen -->
+    <div id="setupScreen">
+        <form id="setupForm">
+            <h1>Typing Animation Setup</h1>
+            
+            <!-- Tabs -->
+            <div class="tabs" role="tablist" aria-label="Settings tabs">
+                <button type="button" class="tab-button active" data-tab="static" role="tab" aria-selected="true" aria-controls="staticTab" id="staticTabButton">Static Text</button>
+                <button type="button" class="tab-button" data-tab="typing" role="tab" aria-selected="false" aria-controls="typingTab" id="typingTabButton">Typing Text</button>
+                <button type="button" class="tab-button" data-tab="background" role="tab" aria-selected="false" aria-controls="backgroundTab" id="backgroundTabButton">Background</button>
+                <button type="button" class="tab-button" data-tab="past" role="tab" aria-selected="false" aria-controls="pastTab" id="pastTabButton">Past</button>
+            </div>
+            
+            <!-- Static Text Tab -->
+            <div id="staticTab" class="tab-content active" role="tabpanel" aria-labelledby="staticTabButton">
+                <div class="form-group">
+                    <label for="staticText">Static Text:</label>
+                    <textarea id="staticText" placeholder="Enter static text that will stay on top..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staticTextColor">Text Color:</label>
+                    <input type="color" id="staticTextColor" value="#000000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="staticFontSize">Font Size (px):</label>
+                    <input type="number" id="staticFontSize" value="36" min="12" max="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="staticFontFamily">Font Style:</label>
+                    <select id="staticFontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Open Sans">Open Sans</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Lato">Lato</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Nunito">Nunito</option>
+                        <option value="Raleway">Raleway</option>
+                        <option value="Ubuntu">Ubuntu</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Source Sans Pro">Source Sans Pro</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Impact">Impact</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Static Text Formatting:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="staticBold">
+                            <label for="staticBold">Bold</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="staticItalic">
+                            <label for="staticItalic">Italic</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="staticUnderline">
+                            <label for="staticUnderline">Underline</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="staticStrikethrough">
+                            <label for="staticStrikethrough">Strikethrough</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-actions">
+                    <button type="button" class="btn-save" id="saveSettingsBtn1" aria-label="Save current settings">Save Settings</button>
+                    <button type="button" class="btn-next" id="nextBtn1" aria-label="Go to next tab">Next</button>
+                </div>
+            </div>
+            
+            <!-- Typing Text Tab -->
+            <div id="typingTab" class="tab-content" role="tabpanel" aria-labelledby="typingTabButton">
+                <div class="form-group">
+                    <label for="textColor">Typing Text Color:</label>
+                    <input type="color" id="textColor" value="#000000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fontSize">Font Size (px):</label>
+                    <input type="number" id="fontSize" value="48" min="12" max="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fontFamily">Font Style:</label>
+                    <select id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Open Sans">Open Sans</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Lato">Lato</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Nunito">Nunito</option>
+                        <option value="Raleway">Raleway</option>
+                        <option value="Ubuntu">Ubuntu</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Source Sans Pro">Source Sans Pro</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Impact">Impact</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Typing Text Formatting:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="bold">
+                            <label for="bold">Bold</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="italic">
+                            <label for="italic">Italic</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="underline">
+                            <label for="underline">Underline</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="strikethrough">
+                            <label for="strikethrough">Strikethrough</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="numMessages">Number of Messages:</label>
+                    <input type="number" id="numMessages" value="1" min="1" max="10">
+                </div>
+                
+                <div id="messagesContainer"></div>
+                
+                <div class="form-group">
+                    <label for="typingSpeed">Typing Speed (characters per second):</label>
+                    <input type="number" id="typingSpeed" value="5" min="1" max="50" step="0.5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="backspaceSpeed">Backspace Speed (characters per second):</label>
+                    <input type="number" id="backspaceSpeed" value="10" min="1" max="50" step="0.5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Options:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="typingSound">
+                            <label for="typingSound">Enable Typing Sound</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-actions">
+                    <button type="button" class="btn-save" id="saveSettingsBtn2" aria-label="Save current settings">Save Settings</button>
+                    <button type="button" class="btn-next" id="nextBtn2" aria-label="Go to next tab">Next</button>
+                </div>
+            </div>
+            
+            <!-- Background Tab -->
+            <div id="backgroundTab" class="tab-content" role="tabpanel" aria-labelledby="backgroundTabButton">
+                <div class="form-group">
+                    <label for="bgType">Background Type:</label>
+                    <select id="bgType">
+                        <option value="color">Solid Color</option>
+                        <option value="gradient">Gradient</option>
+                        <option value="image">Image</option>
+                    </select>
+                </div>
+                
+                <!-- Solid Color Option -->
+                <div id="bgColorOption" class="bg-option">
+                    <div class="form-group">
+                        <label for="bgColor">Background Color:</label>
+                        <input type="color" id="bgColor" value="#FFF8E7" aria-label="Background color picker">
+                    </div>
+                </div>
+                
+                <!-- Gradient Option -->
+                <div id="bgGradientOption" class="bg-option" style="display: none;">
+                    <div class="form-group">
+                        <label for="gradientPreset">Gradient Preset:</label>
+                        <select id="gradientPreset">
+                            <option value="custom">Custom</option>
+                            <option value="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">Purple Gradient</option>
+                            <option value="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">Pink Gradient</option>
+                            <option value="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">Blue Gradient</option>
+                            <option value="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">Green Gradient</option>
+                            <option value="linear-gradient(135deg, #fa709a 0%, #fee140 100%)">Sunset Gradient</option>
+                            <option value="linear-gradient(135deg, #30cfd0 0%, #330867 100%)">Dark Blue Gradient</option>
+                            <option value="linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)">Soft Gradient</option>
+                            <option value="linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)">Warm Gradient</option>
+                            <option value="linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%)">Yellow Gradient</option>
+                            <option value="linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)">Rose Gradient</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gradientColor1">Gradient Color 1:</label>
+                        <input type="color" id="gradientColor1" value="#667eea">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gradientColor2">Gradient Color 2:</label>
+                        <input type="color" id="gradientColor2" value="#764ba2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gradientDirection">Gradient Direction:</label>
+                        <select id="gradientDirection">
+                            <option value="135deg">Diagonal (135°)</option>
+                            <option value="90deg">Vertical (90°)</option>
+                            <option value="0deg">Horizontal (0°)</option>
+                            <option value="45deg">Diagonal (45°)</option>
+                            <option value="180deg">Vertical Reverse (180°)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div id="gradientPreview" style="height: 60px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-top: 8px;"></div>
+                    </div>
+                </div>
+                
+                <!-- Image Option -->
+                <div id="bgImageOption" class="bg-option" style="display: none;">
+                    <div class="form-group">
+                        <label for="bgImageUpload">Upload Background Image:</label>
+                        <input type="file" id="bgImageUpload" accept="image/*" aria-label="Upload background image">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bgImageFit">Image Fit:</label>
+                        <select id="bgImageFit">
+                            <option value="cover">Cover (Fill entire area)</option>
+                            <option value="contain">Contain (Fit entire image)</option>
+                            <option value="repeat">Repeat (Tile)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div id="imagePreview" style="max-height: 200px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-top: 8px; display: none; overflow: hidden;">
+                            <img id="imagePreviewImg" style="width: 100%; height: auto; display: block;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="textSpacing">Spacing Between Static & Typing Text (px):</label>
+                    <input type="number" id="textSpacing" value="40" min="0" max="200" step="5" aria-label="Spacing between static and typing text in pixels">
+                </div>
+                
+                <div class="tab-actions">
+                    <button type="button" class="btn-save" id="saveSettingsBtn3" aria-label="Save current settings">Save Settings</button>
+                    <button type="submit" class="btn-start" id="submitBtn" aria-label="Start typing animation">Start Typing</button>
+                </div>
+            </div>
+            
+            <!-- Past Tab -->
+            <div id="pastTab" class="tab-content" role="tabpanel" aria-labelledby="pastTabButton">
+                <div class="form-group">
+                    <label>Saved Settings:</label>
+                    <div id="savedSettingsList" class="saved-settings-list">
+                        <!-- Saved settings will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Canvas Screen -->
+    <div id="canvasScreen">
+        <div id="staticTextContainer">
+            <div id="staticTextDisplay"></div>
+        </div>
+        <div id="typingArea">
+            <div id="textDisplay"></div>
+            <span id="cursor"></span>
+        </div>
+    </div>
+
+    <script>
+        const setupScreen = document.getElementById('setupScreen');
+        const canvasScreen = document.getElementById('canvasScreen');
+        const setupForm = document.getElementById('setupForm');
+        const textDisplay = document.getElementById('textDisplay');
+        const staticTextDisplay = document.getElementById('staticTextDisplay');
+        const cursor = document.getElementById('cursor');
+        const bgColorInput = document.getElementById('bgColor');
+        const textColorInput = document.getElementById('textColor');
+        const fontSizeInput = document.getElementById('fontSize');
+        const fontFamilyInput = document.getElementById('fontFamily');
+        const boldInput = document.getElementById('bold');
+        const italicInput = document.getElementById('italic');
+        const underlineInput = document.getElementById('underline');
+        const strikethroughInput = document.getElementById('strikethrough');
+        const typingSpeedInput = document.getElementById('typingSpeed');
+        const backspaceSpeedInput = document.getElementById('backspaceSpeed');
+        const numMessagesInput = document.getElementById('numMessages');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const textSpacingInput = document.getElementById('textSpacing');
+        const typingSoundInput = document.getElementById('typingSound');
+        const staticTextContainer = document.getElementById('staticTextContainer');
+
+        // Background inputs
+        const bgTypeInput = document.getElementById('bgType');
+        const bgColorOption = document.getElementById('bgColorOption');
+        const bgGradientOption = document.getElementById('bgGradientOption');
+        const bgImageOption = document.getElementById('bgImageOption');
+        const gradientPresetInput = document.getElementById('gradientPreset');
+        const gradientColor1Input = document.getElementById('gradientColor1');
+        const gradientColor2Input = document.getElementById('gradientColor2');
+        const gradientDirectionInput = document.getElementById('gradientDirection');
+        const gradientPreview = document.getElementById('gradientPreview');
+        const bgImageUploadInput = document.getElementById('bgImageUpload');
+        const bgImageFitInput = document.getElementById('bgImageFit');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePreviewImg = document.getElementById('imagePreviewImg');
+
+        let backgroundImageData = null; // Store base64 image data
+
+        // Static text inputs
+        const staticTextInput = document.getElementById('staticText');
+        const staticTextColorInput = document.getElementById('staticTextColor');
+        const staticFontSizeInput = document.getElementById('staticFontSize');
+        const staticFontFamilyInput = document.getElementById('staticFontFamily');
+        const staticBoldInput = document.getElementById('staticBold');
+        const staticItalicInput = document.getElementById('staticItalic');
+        const staticUnderlineInput = document.getElementById('staticUnderline');
+        const staticStrikethroughInput = document.getElementById('staticStrikethrough');
+
+        let currentText = '';
+        let isAutoTyping = false;
+        let autoTypeTimeout = null;
+
+        // Audio context for typing sound
+        let audioContext = null;
+        let isSoundEnabled = false;
+
+        // Initialize audio context (needs user interaction)
+        function initAudioContext() {
+            if (!audioContext) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.warn('Audio context not supported');
+                    return;
+                }
+            }
+            // Resume audio context if suspended (required by some browsers)
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        }
+
+        // Play typing sound - realistic typewriter sound
+        function playTypingSound() {
+            if (!isSoundEnabled || !audioContext) return;
+            
+            // Resume if suspended
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            try {
+                const now = audioContext.currentTime;
+                const duration = 0.08; // Total duration of the sound
+                
+                // Create a noise buffer for the mechanical click sound
+                const bufferSize = audioContext.sampleRate * duration;
+                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const data = buffer.getChannelData(0);
+                
+                // Generate filtered noise (sounds like mechanical impact)
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.3;
+                }
+                
+                // Create noise source
+                const noiseSource = audioContext.createBufferSource();
+                noiseSource.buffer = buffer;
+                
+                // Filter the noise to make it sound more mechanical
+                const filter = audioContext.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1200 + Math.random() * 400; // Random frequency variation
+                filter.Q.value = 3;
+                
+                // Envelope for noise
+                const noiseGain = audioContext.createGain();
+                noiseGain.gain.setValueAtTime(0, now);
+                noiseGain.gain.linearRampToValueAtTime(0.15, now + 0.005); // Quick attack
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+                
+                // Connect noise chain
+                noiseSource.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(audioContext.destination);
+                
+                // Create a sharp click sound (key impact)
+                const clickOsc = audioContext.createOscillator();
+                clickOsc.type = 'square';
+                clickOsc.frequency.setValueAtTime(800 + Math.random() * 200, now);
+                clickOsc.frequency.exponentialRampToValueAtTime(400, now + 0.02);
+                
+                const clickGain = audioContext.createGain();
+                clickGain.gain.setValueAtTime(0, now);
+                clickGain.gain.linearRampToValueAtTime(0.08, now + 0.001);
+                clickGain.gain.exponentialRampToValueAtTime(0.01, now + 0.03);
+                
+                // Connect click chain
+                clickOsc.connect(clickGain);
+                clickGain.connect(audioContext.destination);
+                
+                // Create a thunk sound (mechanical return)
+                const thunkOsc = audioContext.createOscillator();
+                thunkOsc.type = 'sawtooth';
+                thunkOsc.frequency.setValueAtTime(200 + Math.random() * 50, now);
+                
+                const thunkGain = audioContext.createGain();
+                thunkGain.gain.setValueAtTime(0, now);
+                thunkGain.gain.linearRampToValueAtTime(0.05, now + 0.01);
+                thunkGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+                
+                // Connect thunk chain
+                thunkOsc.connect(thunkGain);
+                thunkGain.connect(audioContext.destination);
+                
+                // Start all sounds
+                noiseSource.start(now);
+                noiseSource.stop(now + duration);
+                clickOsc.start(now);
+                clickOsc.stop(now + 0.03);
+                thunkOsc.start(now);
+                thunkOsc.stop(now + duration);
+                
+            } catch (e) {
+                // Silently fail if audio not available
+            }
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                switchTab(button);
+            });
+            
+            // Keyboard navigation for tabs
+            button.addEventListener('keydown', (e) => {
+                const tabs = Array.from(document.querySelectorAll('.tab-button'));
+                const currentIndex = tabs.indexOf(button);
+                
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const nextIndex = (currentIndex + 1) % tabs.length;
+                    tabs[nextIndex].focus();
+                    switchTab(tabs[nextIndex]);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prevIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                    tabs[prevIndex].focus();
+                    switchTab(tabs[prevIndex]);
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    tabs[0].focus();
+                    switchTab(tabs[0]);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    tabs[tabs.length - 1].focus();
+                    switchTab(tabs[tabs.length - 1]);
+                }
+            });
+        });
+        
+        function switchTab(button) {
+            const tabName = button.getAttribute('data-tab');
+            
+            // Update buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            button.classList.add('active');
+            button.setAttribute('aria-selected', 'true');
+            
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                content.setAttribute('aria-hidden', 'true');
+            });
+            const activeTab = document.getElementById(tabName + 'Tab');
+            activeTab.classList.add('active');
+            activeTab.setAttribute('aria-hidden', 'false');
+        }
+
+        // Update message inputs dynamically
+        function updateMessageInputs() {
+            const numMessages = parseInt(numMessagesInput.value) || 1;
+            messagesContainer.innerHTML = '';
+            
+            for (let i = 0; i < numMessages; i++) {
+                const messageGroup = document.createElement('div');
+                messageGroup.className = 'message-input-group';
+                messageGroup.innerHTML = `
+                    <label for="message${i + 1}">Message ${i + 1}:</label>
+                    <textarea id="message${i + 1}" placeholder="Enter message ${i + 1}..." class="message-input"></textarea>
+                `;
+                messagesContainer.appendChild(messageGroup);
+            }
+        }
+
+        // Initialize message inputs
+        updateMessageInputs();
+        
+        // Update message inputs when number changes
+        numMessagesInput.addEventListener('input', updateMessageInputs);
+
+        // Background type switching
+        bgTypeInput.addEventListener('change', () => {
+            const bgType = bgTypeInput.value;
+            
+            // Hide all options
+            bgColorOption.style.display = 'none';
+            bgGradientOption.style.display = 'none';
+            bgImageOption.style.display = 'none';
+            
+            // Show selected option
+            if (bgType === 'color') {
+                bgColorOption.style.display = 'block';
+            } else if (bgType === 'gradient') {
+                bgGradientOption.style.display = 'block';
+                updateGradientPreview();
+            } else if (bgType === 'image') {
+                bgImageOption.style.display = 'block';
+            }
+        });
+
+        // Update gradient preview
+        function updateGradientPreview() {
+            const preset = gradientPresetInput.value;
+            let gradient;
+            
+            if (preset === 'custom') {
+                const color1 = gradientColor1Input.value;
+                const color2 = gradientColor2Input.value;
+                const direction = gradientDirectionInput.value;
+                gradient = `linear-gradient(${direction}, ${color1} 0%, ${color2} 100%)`;
+            } else {
+                gradient = preset;
+            }
+            
+            gradientPreview.style.background = gradient;
+        }
+
+        // Gradient controls event listeners
+        gradientPresetInput.addEventListener('change', () => {
+            if (gradientPresetInput.value !== 'custom') {
+                // Extract colors from preset if possible
+                const gradient = gradientPresetInput.value;
+                const colorMatch = gradient.match(/#[0-9a-fA-F]{6}/g);
+                if (colorMatch && colorMatch.length >= 2) {
+                    gradientColor1Input.value = colorMatch[0];
+                    gradientColor2Input.value = colorMatch[1];
+                }
+            }
+            updateGradientPreview();
+        });
+
+        gradientColor1Input.addEventListener('input', () => {
+            if (gradientPresetInput.value === 'custom') {
+                updateGradientPreview();
+            }
+        });
+
+        gradientColor2Input.addEventListener('input', () => {
+            if (gradientPresetInput.value === 'custom') {
+                updateGradientPreview();
+            }
+        });
+
+        gradientDirectionInput.addEventListener('change', () => {
+            if (gradientPresetInput.value === 'custom') {
+                updateGradientPreview();
+            }
+        });
+
+        // Image upload handler
+        bgImageUploadInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    backgroundImageData = event.target.result;
+                    imagePreviewImg.src = backgroundImageData;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Initialize ARIA attributes for tabs
+        document.querySelectorAll('.tab-content').forEach((content, index) => {
+            if (index === 0) {
+                content.setAttribute('aria-hidden', 'false');
+            } else {
+                content.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // Next button handlers
+        document.getElementById('nextBtn1').addEventListener('click', () => {
+            switchTab(document.getElementById('typingTabButton'));
+        });
+
+        document.getElementById('nextBtn2').addEventListener('click', () => {
+            switchTab(document.getElementById('backgroundTabButton'));
+        });
+
+        // Cookie helper functions
+        function setCookie(name, value, days = 365) {
+            const expires = new Date();
+            expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+            document.cookie = `${name}=${encodeURIComponent(value)};expires=${expires.toUTCString()};path=/`;
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) {
+                    return decodeURIComponent(c.substring(nameEQ.length, c.length));
+                }
+            }
+            return null;
+        }
+
+        function deleteCookie(name) {
+            document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;`;
+        }
+
+        // Save settings function - saves to a list of settings
+        function saveSettings(event) {
+            const settings = {
+                id: Date.now().toString(),
+                name: (() => {
+                    const name = prompt('Enter a name for this setting (or leave blank for default):');
+                    if (name === null) return null; // User cancelled
+                    return name || `Setting ${new Date().toLocaleString()}`;
+                })(),
+                timestamp: new Date().toISOString(),
+                // Static text settings
+                staticText: staticTextInput.value,
+                staticTextColor: staticTextColorInput.value,
+                staticFontSize: staticFontSizeInput.value,
+                staticFontFamily: staticFontFamilyInput.value,
+                staticBold: staticBoldInput.checked,
+                staticItalic: staticItalicInput.checked,
+                staticUnderline: staticUnderlineInput.checked,
+                staticStrikethrough: staticStrikethroughInput.checked,
+                
+                // Typing text settings
+                textColor: textColorInput.value,
+                fontSize: fontSizeInput.value,
+                fontFamily: fontFamilyInput.value,
+                bold: boldInput.checked,
+                italic: italicInput.checked,
+                underline: underlineInput.checked,
+                strikethrough: strikethroughInput.checked,
+                numMessages: numMessagesInput.value,
+                typingSpeed: typingSpeedInput.value,
+                backspaceSpeed: backspaceSpeedInput.value,
+                typingSound: typingSoundInput.checked,
+                
+                // Background settings
+                bgColor: bgColorInput.value,
+                textSpacing: textSpacingInput.value,
+                bgType: bgTypeInput.value,
+                gradientPreset: gradientPresetInput.value,
+                gradientColor1: gradientColor1Input.value,
+                gradientColor2: gradientColor2Input.value,
+                gradientDirection: gradientDirectionInput.value,
+                bgImageFit: bgImageFitInput.value,
+                bgImageData: backgroundImageData || null,
+                
+                // Messages
+                messages: []
+            };
+            
+            // Save messages
+            const numMessages = parseInt(numMessagesInput.value) || 1;
+            for (let i = 1; i <= numMessages; i++) {
+                const messageInput = document.getElementById(`message${i}`);
+                if (messageInput) {
+                    settings.messages.push(messageInput.value);
+                }
+            }
+            
+            // If user cancelled the prompt, don't save
+            if (settings.name === null) {
+                return;
+            }
+            
+            // Get existing settings array
+            let savedSettings = JSON.parse(getCookie('typingAnimationSettingsList') || '[]');
+            
+            // Add new setting
+            savedSettings.push(settings);
+            
+            // Keep only last 20 settings
+            if (savedSettings.length > 20) {
+                savedSettings = savedSettings.slice(-20);
+            }
+            
+            // Save to cookie (with fallback to localStorage if cookie is too large)
+            try {
+                const jsonData = JSON.stringify(savedSettings);
+                // Cookie size limit is ~4KB, so check size
+                if (jsonData.length > 3500) {
+                    // If too large, keep only last 10 settings
+                    savedSettings = savedSettings.slice(-10);
+                    const smallerData = JSON.stringify(savedSettings);
+                    setCookie('typingAnimationSettingsList', smallerData);
+                } else {
+                    setCookie('typingAnimationSettingsList', jsonData);
+                }
+                // Also update localStorage for consistency and backup
+                localStorage.setItem('typingAnimationSettingsList', JSON.stringify(savedSettings));
+            } catch (e) {
+                console.error('Error saving to cookie:', e);
+                // Fallback to localStorage
+                localStorage.setItem('typingAnimationSettingsList', JSON.stringify(savedSettings));
+            }
+            
+            // Show feedback
+            const saveBtn = event ? event.target : document.getElementById('saveSettingsBtn1');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = 'Saved!';
+            saveBtn.style.background = 'var(--success-color)';
+            saveBtn.style.color = 'white';
+            setTimeout(() => {
+                saveBtn.textContent = originalText;
+                saveBtn.style.background = '';
+                saveBtn.style.color = '';
+            }, 2000);
+            
+            // Refresh the past settings list
+            displaySavedSettings();
+        }
+
+        // Load a specific setting
+        function loadSetting(settings) {
+            // Load static text settings
+            staticTextInput.value = settings.staticText || '';
+            staticTextColorInput.value = settings.staticTextColor || '#000000';
+            staticFontSizeInput.value = settings.staticFontSize || '36';
+            staticFontFamilyInput.value = settings.staticFontFamily || 'Arial';
+            staticBoldInput.checked = settings.staticBold || false;
+            staticItalicInput.checked = settings.staticItalic || false;
+            staticUnderlineInput.checked = settings.staticUnderline || false;
+            staticStrikethroughInput.checked = settings.staticStrikethrough || false;
+            
+            // Load typing text settings
+            textColorInput.value = settings.textColor || '#000000';
+            fontSizeInput.value = settings.fontSize || '48';
+            fontFamilyInput.value = settings.fontFamily || 'Arial';
+            boldInput.checked = settings.bold || false;
+            italicInput.checked = settings.italic || false;
+            underlineInput.checked = settings.underline || false;
+            strikethroughInput.checked = settings.strikethrough || false;
+            numMessagesInput.value = settings.numMessages || '1';
+            typingSpeedInput.value = settings.typingSpeed || '5';
+            backspaceSpeedInput.value = settings.backspaceSpeed || '10';
+            typingSoundInput.checked = settings.typingSound || false;
+            
+            // Load background settings
+            bgColorInput.value = settings.bgColor || '#FFF8E7';
+            textSpacingInput.value = settings.textSpacing || '40';
+            
+            // Load background type and related settings
+            if (settings.bgType) {
+                bgTypeInput.value = settings.bgType;
+                
+                // Trigger change to show correct options
+                bgTypeInput.dispatchEvent(new Event('change'));
+                
+                if (settings.bgType === 'gradient') {
+                    gradientPresetInput.value = settings.gradientPreset || 'custom';
+                    gradientColor1Input.value = settings.gradientColor1 || '#667eea';
+                    gradientColor2Input.value = settings.gradientColor2 || '#764ba2';
+                    gradientDirectionInput.value = settings.gradientDirection || '135deg';
+                    updateGradientPreview();
+                } else if (settings.bgType === 'image' && settings.bgImageData) {
+                    backgroundImageData = settings.bgImageData;
+                    bgImageFitInput.value = settings.bgImageFit || 'cover';
+                    imagePreviewImg.src = backgroundImageData;
+                    imagePreview.style.display = 'block';
+                }
+            }
+            
+            // Update message inputs
+            updateMessageInputs();
+            
+            // Load messages
+            if (settings.messages && settings.messages.length > 0) {
+                settings.messages.forEach((msg, index) => {
+                    const messageInput = document.getElementById(`message${index + 1}`);
+                    if (messageInput) {
+                        messageInput.value = msg;
+                    }
+                });
+            }
+            
+            return true;
+        }
+
+        // Display saved settings in Past tab
+        function displaySavedSettings() {
+            const savedSettingsList = document.getElementById('savedSettingsList');
+            // Try to get from cookie first, fallback to localStorage
+            let savedSettingsStr = getCookie('typingAnimationSettingsList');
+            if (!savedSettingsStr) {
+                savedSettingsStr = localStorage.getItem('typingAnimationSettingsList') || '[]';
+            }
+            const savedSettings = JSON.parse(savedSettingsStr || '[]');
+            
+            if (savedSettings.length === 0) {
+                savedSettingsList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <p>No saved settings yet.</p>
+                        <p style="font-size: 12px; margin-top: 8px;">Save your settings from any tab to see them here.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            savedSettings.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            savedSettingsList.innerHTML = savedSettings.map((setting, index) => {
+                const date = new Date(setting.timestamp);
+                const preview = setting.staticText ? setting.staticText.substring(0, 50) + (setting.staticText.length > 50 ? '...' : '') : 'No static text';
+                const numMsgs = setting.messages ? setting.messages.filter(m => m.trim()).length : 0;
+                
+                return `
+                    <div class="saved-setting-card">
+                        <div class="setting-card-header">
+                            <div class="setting-card-title">${setting.name}</div>
+                            <div class="setting-card-actions">
+                                <button type="button" class="btn-small btn-replay-small" onclick="replaySetting('${setting.id}')" aria-label="Replay this setting">Replay</button>
+                                <button type="button" class="btn-small btn-delete" onclick="deleteSetting('${setting.id}')" aria-label="Delete this setting">Delete</button>
+                            </div>
+                        </div>
+                        <div class="setting-card-preview">
+                            <div class="setting-card-preview-item"><strong>Saved:</strong> ${date.toLocaleString()}</div>
+                            <div class="setting-card-preview-item"><strong>Static Text:</strong> ${preview}</div>
+                            <div class="setting-card-preview-item"><strong>Messages:</strong> ${numMsgs} message${numMsgs !== 1 ? 's' : ''}</div>
+                            <div class="setting-card-preview-item"><strong>Font:</strong> ${setting.fontFamily || 'Arial'} ${setting.fontSize || '48'}px</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Replay a specific setting
+        function replaySetting(settingId) {
+            // Try to get from cookie first, fallback to localStorage
+            let savedSettingsStr = getCookie('typingAnimationSettingsList');
+            if (!savedSettingsStr) {
+                savedSettingsStr = localStorage.getItem('typingAnimationSettingsList') || '[]';
+            }
+            const savedSettings = JSON.parse(savedSettingsStr || '[]');
+            const setting = savedSettings.find(s => s.id === settingId);
+            
+            if (setting) {
+                loadSetting(setting);
+                // Start typing animation
+                setupForm.dispatchEvent(new Event('submit'));
+            }
+        }
+
+        // Delete a specific setting
+        function deleteSetting(settingId) {
+            if (!confirm('Are you sure you want to delete this setting?')) {
+                return;
+            }
+            
+            // Try to get from cookie first, fallback to localStorage
+            let savedSettingsStr = getCookie('typingAnimationSettingsList');
+            if (!savedSettingsStr) {
+                savedSettingsStr = localStorage.getItem('typingAnimationSettingsList') || '[]';
+            }
+            let savedSettings = JSON.parse(savedSettingsStr || '[]');
+            savedSettings = savedSettings.filter(s => s.id !== settingId);
+            
+            // Save back to cookie or localStorage
+            try {
+                const jsonData = JSON.stringify(savedSettings);
+                if (jsonData.length > 3500) {
+                    savedSettings = savedSettings.slice(-10);
+                    const smallerData = JSON.stringify(savedSettings);
+                    setCookie('typingAnimationSettingsList', smallerData);
+                } else {
+                    setCookie('typingAnimationSettingsList', jsonData);
+                }
+                // Also update localStorage for consistency
+                localStorage.setItem('typingAnimationSettingsList', JSON.stringify(savedSettings));
+            } catch (e) {
+                console.error('Error saving to cookie:', e);
+                localStorage.setItem('typingAnimationSettingsList', JSON.stringify(savedSettings));
+            }
+            
+            // Refresh the display
+            displaySavedSettings();
+        }
+
+        // Load settings function (legacy - for backwards compatibility)
+        function loadSettings() {
+            const saved = localStorage.getItem('typingAnimationSettings');
+            if (!saved) return false;
+            
+            try {
+                const settings = JSON.parse(saved);
+                return loadSetting(settings);
+            } catch (e) {
+                console.error('Error loading settings:', e);
+                return false;
+            }
+        }
+
+        // Save settings button handlers
+        document.getElementById('saveSettingsBtn1').addEventListener('click', (e) => {
+            saveSettings(e);
+        });
+
+        document.getElementById('saveSettingsBtn2').addEventListener('click', (e) => {
+            saveSettings(e);
+        });
+
+        document.getElementById('saveSettingsBtn3').addEventListener('click', (e) => {
+            saveSettings(e);
+        });
+
+        // Make replaySetting and deleteSetting globally accessible
+        window.replaySetting = replaySetting;
+        window.deleteSetting = deleteSetting;
+
+        // Display saved settings when Past tab is opened
+        document.getElementById('pastTabButton').addEventListener('click', () => {
+            displaySavedSettings();
+        });
+
+        // Initialize display on page load
+        displaySavedSettings();
+
+        // Handle form submission
+        setupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Apply static text styles
+            const staticText = staticTextInput.value.trim();
+            if (staticText) {
+                staticTextDisplay.textContent = staticText;
+                staticTextDisplay.style.color = staticTextColorInput.value;
+                staticTextDisplay.style.fontSize = staticFontSizeInput.value + 'px';
+                staticTextDisplay.style.fontFamily = staticFontFamilyInput.value;
+                staticTextDisplay.style.fontWeight = staticBoldInput.checked ? 'bold' : 'normal';
+                staticTextDisplay.style.fontStyle = staticItalicInput.checked ? 'italic' : 'normal';
+                staticTextDisplay.style.textDecoration = staticUnderlineInput.checked ? 'underline' : (staticStrikethroughInput.checked ? 'line-through' : 'none');
+                if (staticUnderlineInput.checked && staticStrikethroughInput.checked) {
+                    staticTextDisplay.style.textDecoration = 'underline line-through';
+                }
+                staticTextDisplay.style.display = 'block';
+            } else {
+                staticTextDisplay.style.display = 'none';
+            }
+            
+            // Apply background based on type
+            const bgType = bgTypeInput.value;
+            
+            // Reset background styles
+            canvasScreen.style.backgroundColor = '';
+            canvasScreen.style.backgroundImage = '';
+            canvasScreen.style.backgroundSize = '';
+            canvasScreen.style.backgroundRepeat = '';
+            canvasScreen.style.backgroundPosition = '';
+            
+            if (bgType === 'color') {
+                // Solid color
+                const bgColor = bgColorInput.value;
+                canvasScreen.style.backgroundColor = bgColor;
+            } else if (bgType === 'gradient') {
+                // Gradient
+                const preset = gradientPresetInput.value;
+                let gradient;
+                
+                if (preset === 'custom') {
+                    const color1 = gradientColor1Input.value;
+                    const color2 = gradientColor2Input.value;
+                    const direction = gradientDirectionInput.value;
+                    gradient = `linear-gradient(${direction}, ${color1} 0%, ${color2} 100%)`;
+                } else {
+                    gradient = preset;
+                }
+                
+                canvasScreen.style.backgroundImage = gradient;
+            } else if (bgType === 'image' && backgroundImageData) {
+                // Image
+                const imageFit = bgImageFitInput.value;
+                canvasScreen.style.backgroundImage = `url(${backgroundImageData})`;
+                
+                if (imageFit === 'cover') {
+                    canvasScreen.style.backgroundSize = 'cover';
+                    canvasScreen.style.backgroundPosition = 'center';
+                    canvasScreen.style.backgroundRepeat = 'no-repeat';
+                } else if (imageFit === 'contain') {
+                    canvasScreen.style.backgroundSize = 'contain';
+                    canvasScreen.style.backgroundPosition = 'center';
+                    canvasScreen.style.backgroundRepeat = 'no-repeat';
+                } else if (imageFit === 'repeat') {
+                    canvasScreen.style.backgroundSize = 'auto';
+                    canvasScreen.style.backgroundRepeat = 'repeat';
+                }
+            } else {
+                // Default to cream color if image is selected but no image uploaded
+                canvasScreen.style.backgroundColor = '#FFF8E7';
+            }
+            
+            // Apply typing text styles
+            const textColor = textColorInput.value;
+            const fontSize = fontSizeInput.value + 'px';
+            const fontFamily = fontFamilyInput.value;
+            
+            canvasScreen.style.color = textColor;
+            textDisplay.style.fontSize = fontSize;
+            textDisplay.style.fontFamily = fontFamily;
+            cursor.style.height = fontSize;
+            
+            // Apply text formatting
+            textDisplay.style.fontWeight = boldInput.checked ? 'bold' : 'normal';
+            textDisplay.style.fontStyle = italicInput.checked ? 'italic' : 'normal';
+            textDisplay.style.textDecoration = underlineInput.checked ? 'underline' : (strikethroughInput.checked ? 'line-through' : 'none');
+            if (underlineInput.checked && strikethroughInput.checked) {
+                textDisplay.style.textDecoration = 'underline line-through';
+            }
+            
+            // Apply spacing between static and typing text
+            const spacing = parseInt(textSpacingInput.value) || 40;
+            staticTextContainer.style.marginBottom = spacing + 'px';
+            
+            // Initialize audio context and enable sound if checked
+            isSoundEnabled = typingSoundInput.checked;
+            if (isSoundEnabled) {
+                initAudioContext();
+            }
+            
+            // Hide setup screen and show canvas
+            setupScreen.style.display = 'none';
+            canvasScreen.style.display = 'flex';
+            
+            // Enter fullscreen
+            enterFullscreen();
+            
+            // Focus on canvas for typing
+            canvasScreen.focus();
+            
+            // Get messages
+            const messages = [];
+            const numMessages = parseInt(numMessagesInput.value) || 1;
+            for (let i = 1; i <= numMessages; i++) {
+                const messageInput = document.getElementById(`message${i}`);
+                if (messageInput && messageInput.value.trim()) {
+                    messages.push(messageInput.value.trim());
+                }
+            }
+            
+            // Start auto-typing if messages are provided
+            if (messages.length > 0) {
+                currentText = '';
+                textDisplay.textContent = '';
+                const typingSpeed = parseFloat(typingSpeedInput.value) || 5;
+                const backspaceSpeed = parseFloat(backspaceSpeedInput.value) || 10;
+                const typingDelayMs = 1000 / typingSpeed;
+                const backspaceDelayMs = 1000 / backspaceSpeed;
+                startMultipleMessagesTyping(messages, typingDelayMs, backspaceDelayMs);
+            }
+        });
+
+        // Enter fullscreen
+        function enterFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        // Exit fullscreen on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                // Stop auto-typing if in progress
+                if (isAutoTyping && autoTypeTimeout) {
+                    clearTimeout(autoTypeTimeout);
+                    isAutoTyping = false;
+                }
+                
+                // Exit fullscreen
+                if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                }
+            }
+        });
+
+        // Auto-typing function for multiple messages with backspacing
+        function startMultipleMessagesTyping(messages, typingDelayMs, backspaceDelayMs) {
+            if (messages.length === 0) return;
+            
+            isAutoTyping = true;
+            let messageIndex = 0;
+            let charIndex = 0;
+            let isTyping = true;
+            let currentMessage = messages[messageIndex];
+            
+            function processNext() {
+                if (messageIndex >= messages.length) {
+                    isAutoTyping = false;
+                    return;
+                }
+                
+                if (isTyping) {
+                    // Typing phase
+                    if (charIndex < currentMessage.length) {
+                        currentText += currentMessage[charIndex];
+                        textDisplay.textContent = currentText;
+                        playTypingSound();
+                        charIndex++;
+                        autoTypeTimeout = setTimeout(processNext, typingDelayMs);
+                    } else {
+                        // Finished typing this message, wait a bit then start backspacing
+                        isTyping = false;
+                        setTimeout(() => {
+                            processNext();
+                        }, 1000); // Pause 1 second before backspacing
+                    }
+                } else {
+                    // Backspacing phase
+                    if (currentText.length > 0) {
+                        currentText = currentText.slice(0, -1);
+                        textDisplay.textContent = currentText;
+                        autoTypeTimeout = setTimeout(processNext, backspaceDelayMs);
+                    } else {
+                        // Finished backspacing, move to next message
+                        messageIndex++;
+                        if (messageIndex < messages.length) {
+                            currentMessage = messages[messageIndex];
+                            charIndex = 0;
+                            isTyping = true;
+                            setTimeout(() => {
+                                processNext();
+                            }, 500); // Small pause before next message
+                        } else {
+                            isAutoTyping = false;
+                        }
+                    }
+                }
+            }
+            
+            // Start typing after a short delay
+            setTimeout(() => {
+                processNext();
+            }, 500);
+        }
+
+        // Auto-typing function (legacy - for single message)
+        function startAutoTyping(text, delayMs) {
+            isAutoTyping = true;
+            let index = 0;
+            
+            function typeNextChar() {
+                if (index < text.length) {
+                    currentText += text[index];
+                    textDisplay.textContent = currentText;
+                    playTypingSound();
+                    index++;
+                    autoTypeTimeout = setTimeout(typeNextChar, delayMs);
+                } else {
+                    isAutoTyping = false;
+                }
+            }
+            
+            // Start typing after a short delay
+            setTimeout(() => {
+                typeNextChar();
+            }, 500);
+        }
+
+        // Handle typing
+        document.addEventListener('keydown', (e) => {
+            // Only handle typing if canvas is visible
+            if (canvasScreen.style.display === 'none') return;
+            
+            // Don't handle ESC here (already handled above)
+            if (e.key === 'Escape') return;
+            
+            // Don't allow manual typing during auto-typing
+            if (isAutoTyping) return;
+            
+            // Handle backspace
+            if (e.key === 'Backspace') {
+                currentText = currentText.slice(0, -1);
+                textDisplay.textContent = currentText;
+                return;
+            }
+            
+            // Handle printable characters
+            if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                currentText += e.key;
+                textDisplay.textContent = currentText;
+                playTypingSound();
+            }
+        });
+
+        // Make canvas focusable
+        canvasScreen.setAttribute('tabindex', '0');
+    </script>
+</body>
+</html>
